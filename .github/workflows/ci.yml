@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.12"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt pytest
+
+      - name: Run the test suite
+        run: python -m pytest tests -q
+
+      - name: Numerical gradient check, every parameter
+        run: >
+          python -m tinylm gradcheck
+          --n-layer 2 --n-head 2 --d-model 8 --block-size 6 --batch-size 2
+
+      - name: Training smoke run
+        run: >
+          python -m tinylm train
+          --steps 20 --batch-size 4 --block-size 32 --n-layer 2 --n-head 2
+          --d-model 32 --eval-interval 10 --eval-batches 2 --log-every 10
+          --sample-interval 0 --out /tmp/smoke
+
+      - name: Sampling smoke run
+        run: python -m tinylm sample --checkpoint /tmp/smoke --tokens 20 --prompt "Alice"
