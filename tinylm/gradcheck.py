@@ -20,6 +20,10 @@ Two things make the comparison meaningful:
    bad, even when the gradient is right. So an entry passes if it is close in
    absolute terms, which is the usual allclose rule, and the headline number
    is the worst relative error among entries that carry real signal.
+2. The absolute floor is 1e-8. That is the size of the truncation error the
+   central difference itself carries at eps = 1e-6, so a tighter floor would
+   flag the approximation rather than the gradient: a true gradient of 6e-6
+   typically comes back from the finite difference within about 1e-9.
 2. Every parameter of the model is checked, not a sample, when the model is
    small enough for it to be cheap.
 """
@@ -30,7 +34,7 @@ import numpy as np
 
 
 def check_gradients(model, idx, targets, eps=1e-6, max_per_tensor=None, seed=0,
-                    atol=1e-9, rtol=1e-6, significant=1e-5):
+                    atol=1e-8, rtol=1e-6, significant=1e-5):
     """Compare analytic gradients against finite differences.
 
     max_per_tensor=None checks every entry of every parameter, which is only
