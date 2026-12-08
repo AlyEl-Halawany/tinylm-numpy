@@ -1,0 +1,60 @@
+{
+  "checkpoint": "runs/main/final.pt",
+  "vocab_size": 2048,
+  "block_size": 256,
+  "n_params": 1088256,
+  "held_out": {
+    "loss": 3.066574327647686,
+    "perplexity": 21.468233429984146,
+    "tokens": 65536,
+    "bits_per_token": 4.424131575014724,
+    "bits_per_char": 1.191890572450213,
+    "chars_per_token": 3.7118605325653977
+  },
+  "cloze": {
+    "items": 400,
+    "top1_accuracy": 0.8275,
+    "mrr": 0.8968630952380953,
+    "chance_accuracy": 0.1,
+    "unigram_baseline_accuracy": 0.25,
+    "mean_rank": 1.3225,
+    "n_distractors": 10,
+    "context_tokens": 64,
+    "frequency_match_factor": 2.0
+  },
+  "generation": {
+    "prompts": 8,
+    "max_new_tokens": 128,
+    "temperature": 1.0,
+    "top_k": null,
+    "distinct_1": 0.666015625,
+    "distinct_2": 0.9419291338582677,
+    "distinct_3": 0.996031746031746,
+    "repeat_4gram_rate": 0.002,
+    "endoftext_rate": 0.5,
+    "mean_tokens_to_endoftext": 101.375,
+    "samples": [
+      {
+        "prompt": " and chickens. The farmer worked hard every day to take care of them",
+        "continuation": "!\" The end. They laughed and eating their toys looked at their trob. \"Don't worry, you want to make some mountain,\" he said, the boy inceed. She laughed and said, \"This is a or smiles. Water is in the stories soon!\" She said yes and said \"It's even food!\" The And the best friend felt three yearking and grateful to watch the time, and the sumory what this happened. The little lady was gone alone anymore. The lion's face to escle, when the broken paward couldet, the lake the ter of things"
+      },
+      {
+        "prompt": ". His mommy said he was going to go on a boat! He hopped into",
+        "continuation": " long shouted near the park with his build. He was very tope, but he lost his mommy.Once there was a walk hope named Timmy. lived in a young the grass. Timmy had best. Timmy loved to play with his family. One day, Timmy was very naughty and didn't. He took womry po hurt his clean up in the end. Finally, he had a housy. Timmy was funny. He tried to hopehep and hisSam. He impresso it up an safe and confused, but Lucy felt being curious and kind. Her mom saw his baby's"
+      },
+      {
+        "prompt": " he started to cry. The librarian was very kind and hugged",
+        "continuation": " him. The end of it plant ran after they remembered the driving and soon, and stayed in the sky. They stuck in a seroth and every day after grow. crayons he should never care of theices, been so much fun to climb into the hole!\" the little hearts became never could feel the hole with his head.Once there a little girl spider who liked to bent. She loved in the tree and smell in the basket in her fur! One day, her bitterie the car and her friends. It was a change it all finished her fine feeling of taking"
+      },
+      {
+        "prompt": " very happy. \"Let's go find more adventures,\" said Lucy. Sam agreed",
+        "continuation": " and his work. He caven though he couldn't answer. They had left the lots of leaing and grewope quest. They felt a hage, and fun and the cross. They ran out to their friends, and the fun. They wanted to seed to bring their toom and play together together. They all the hills and sailing is thech, but a few night was getting still sad.Tomrocogear had loved to play with many blocks. But they saw them, bitger kite, and thirsty fish alone. They wanted to learn. They didn't care"
+      }
+    ]
+  },
+  "corpus": {
+    "train_stories": 40000,
+    "train_tokens": 9633446,
+    "valid_tokens": 421120
+  }
+}

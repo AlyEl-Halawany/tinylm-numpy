@@ -4,16 +4,16 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "tinylm"
-version = "0.1.0"
-description = "A character-level transformer language model written from scratch in NumPy"
+version = "0.2.0"
+description = "A small language model stack: a NumPy transformer as the reference implementation, a PyTorch training path, an ablation study, and a cached inference server"
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
 authors = [{ name = "Aly ElHalawany" }]
-dependencies = ["numpy>=1.24"]
+dependencies = ["numpy>=1.24", "tokenizers>=0.15", "torch>=2.2"]
 
 [project.optional-dependencies]
-dev = ["pytest>=7.4", "matplotlib>=3.7"]
+dev = ["pytest>=7.4", "matplotlib>=3.7", "fastapi>=0.110", "uvicorn>=0.27", "httpx>=0.27"]
 
 [project.scripts]
 tinylm = "tinylm.cli:main"
@@ -24,3 +24,7 @@ packages = ["tinylm"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q"
+filterwarnings = [
+    "ignore::DeprecationWarning:torch.ao.*",
+    "ignore:torch.quantize_per_tensor.*:UserWarning",
+]

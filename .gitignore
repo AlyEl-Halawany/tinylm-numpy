@@ -6,3 +6,10 @@ runs/
 build/
 dist/
 .venv/
+data/raw/
+data/raw_demo/
+data/tinystories/
+data/tinystories_v*/
+data/demo/
+*.pt
+*.bin

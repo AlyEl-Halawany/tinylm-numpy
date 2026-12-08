@@ -1,0 +1,131 @@
+{
+  "checkpoint": "runs/main/final.pt",
+  "n_params": 1088256,
+  "hardware": {
+    "device": "cpu",
+    "torch": "2.14.1+cpu",
+    "torch_threads": 1
+  },
+  "cache": {
+    "with_cache": {
+      "seconds": 0.026,
+      "tokens_per_sec": 2421.0,
+      "prompt_tokens": 64,
+      "new_tokens": 64
+    },
+    "no_cache": {
+      "seconds": 0.185,
+      "tokens_per_sec": 346.5,
+      "prompt_tokens": 64,
+      "new_tokens": 64
+    },
+    "speedup": 6.99
+  },
+  "batching": {
+    "new_tokens": 32,
+    "prompt_tokens": 32,
+    "rows": [
+      {
+        "concurrency": 1,
+        "requests": 3,
+        "mean_batch_size": 1.0,
+        "p50_latency_ms": 14.3,
+        "p95_latency_ms": 14.3,
+        "throughput_req_per_sec": 61.39,
+        "throughput_tokens_per_sec": 1964.5
+      },
+      {
+        "concurrency": 2,
+        "requests": 6,
+        "mean_batch_size": 2.0,
+        "p50_latency_ms": 20.2,
+        "p95_latency_ms": 20.6,
+        "throughput_req_per_sec": 89.39,
+        "throughput_tokens_per_sec": 2860.6
+      },
+      {
+        "concurrency": 4,
+        "requests": 12,
+        "mean_batch_size": 4.0,
+        "p50_latency_ms": 28.9,
+        "p95_latency_ms": 30.3,
+        "throughput_req_per_sec": 123.73,
+        "throughput_tokens_per_sec": 3959.4
+      },
+      {
+        "concurrency": 8,
+        "requests": 24,
+        "mean_batch_size": 8.0,
+        "p50_latency_ms": 45.6,
+        "p95_latency_ms": 49.2,
+        "throughput_req_per_sec": 153.95,
+        "throughput_tokens_per_sec": 4926.5
+      }
+    ]
+  },
+  "quantization": {
+    "float32": {
+      "p50_latency_ms": 15.0,
+      "tokens_per_sec": 2138.3,
+      "val_loss": 3.077,
+      "perplexity": 21.693,
+      "bytes_on_disk": 4371075
+    },
+    "int8": {
+      "p50_latency_ms": 19.4,
+      "tokens_per_sec": 1652.5,
+      "val_loss": 3.0779,
+      "perplexity": 21.714,
+      "bytes_on_disk": 2029305
+    },
+    "latency_speedup": 0.77,
+    "val_loss_delta": 0.0009
+  },
+  "http": {
+    "port": 8123,
+    "new_tokens": 32,
+    "rows": [
+      {
+        "concurrency": 1,
+        "requests": 24,
+        "p50_latency_ms": 26.8,
+        "p95_latency_ms": 28.5,
+        "throughput_req_per_sec": 36.75,
+        "throughput_tokens_per_sec": 1176.1
+      },
+      {
+        "concurrency": 4,
+        "requests": 24,
+        "p50_latency_ms": 44.2,
+        "p95_latency_ms": 46.0,
+        "throughput_req_per_sec": 90.18,
+        "throughput_tokens_per_sec": 2885.9
+      },
+      {
+        "concurrency": 8,
+        "requests": 24,
+        "p50_latency_ms": 56.7,
+        "p95_latency_ms": 58.1,
+        "throughput_req_per_sec": 139.61,
+        "throughput_tokens_per_sec": 4467.6
+      },
+      {
+        "concurrency": 16,
+        "requests": 24,
+        "p50_latency_ms": 107.4,
+        "p95_latency_ms": 113.3,
+        "throughput_req_per_sec": 139.5,
+        "throughput_tokens_per_sec": 4464.0
+      }
+    ],
+    "server_stats": {
+      "requests": 100,
+      "batches": 40,
+      "mean_batch_size": 2.5,
+      "max_batch_size_seen": 8,
+      "generated_tokens": 3141,
+      "max_batch_size": 8,
+      "max_wait_ms": 10.0
+    }
+  }
+}

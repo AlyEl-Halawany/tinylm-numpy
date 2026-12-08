@@ -1,0 +1,31 @@
+{
+  "model": {
+    "vocab_size": 2048,
+    "block_size": 256,
+    "n_layer": 4,
+    "n_head": 4,
+    "d_model": 128,
+    "dropout": 0.0,
+    "tie_weights": true
+  },
+  "train": {
+    "data_dir": "data/tinystories",
+    "out_dir": "runs/main",
+    "batch_size": 8,
+    "grad_accum": 2,
+    "max_tokens": 8000000,
+    "lr": 0.001,
+    "min_lr_ratio": 0.1,
+    "warmup_steps": 100,
+    "weight_decay": 0.1,
+    "grad_clip": 1.0,
+    "schedule": "cosine",
+    "amp": "off",
+    "eval_interval_steps": 100,
+    "eval_batches": 32,
+    "log_interval_steps": 10,
+    "seed": 0,
+    "device": "cpu",
+    "threads": 1
+  }
+}
