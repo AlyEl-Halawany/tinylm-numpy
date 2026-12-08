@@ -1,0 +1,31 @@
+{
+  "model": {
+    "vocab_size": 300,
+    "block_size": 64,
+    "n_layer": 2,
+    "n_head": 2,
+    "d_model": 64,
+    "dropout": 0.0,
+    "tie_weights": true
+  },
+  "train": {
+    "data_dir": "data/demo",
+    "out_dir": "runs/smoke",
+    "batch_size": 4,
+    "grad_accum": 1,
+    "max_tokens": 30000,
+    "lr": 0.003,
+    "min_lr_ratio": 0.1,
+    "warmup_steps": 5,
+    "weight_decay": 0.1,
+    "grad_clip": 1.0,
+    "schedule": "cosine",
+    "amp": "off",
+    "eval_interval_steps": 10,
+    "eval_batches": 4,
+    "log_interval_steps": 5,
+    "seed": 0,
+    "device": "cpu",
+    "threads": 1
+  }
+}

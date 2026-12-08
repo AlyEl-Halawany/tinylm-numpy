@@ -1,0 +1,42 @@
+{
+  "hardware": {
+    "device": "cpu",
+    "torch": "2.14.1+cpu",
+    "torch_threads": 1,
+    "platform": "Linux-7.3.4-x86_64-with-glibc2.35",
+    "python": "3.10.12",
+    "cpu_count": 1,
+    "vram_gb": 0.0,
+    "cuda_available": false,
+    "gpu_name": null,
+    "bf16": false
+  },
+  "profile": {
+    "name": "cpu",
+    "model": {
+      "n_layer": 4,
+      "n_head": 4,
+      "d_model": 128
+    },
+    "batch_size": 8,
+    "grad_accum": 2,
+    "token_cap": 8000000
+  },
+  "amp": "off",
+  "probe_tokens_per_sec": 5876.6,
+  "main_tokens": 8003584,
+  "target_minutes": null,
+  "estimated_minutes": 22.7,
+  "block_size": 256,
+  "vocab_size": 2048,
+  "corpus": {
+    "dataset": "TinyStories",
+    "license": "CDLA-Sharing-1.0",
+    "vocab_size": 2048,
+    "train_stories": 40000,
+    "train_tokens": 9633446,
+    "valid_tokens": 421120,
+    "chars_per_token": 3.7118605325653977,
+    "valid_stories": 2000
+  }
+}
